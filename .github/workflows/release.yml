@@ -25,7 +25,7 @@ jobs:
         with:
           flutter-version: '3.24.5'
           channel: stable
-          cache: true
+          cache: false
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
       - run: flutter build apk --release
@@ -43,7 +43,7 @@ jobs:
         with:
           flutter-version: '3.24.5'
           channel: stable
-          cache: true
+          cache: false
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
       - run: flutter build windows --release
@@ -64,7 +64,7 @@ jobs:
         with:
           flutter-version: '3.24.5'
           channel: stable
-          cache: true
+          cache: false
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
       - run: flutter build linux --release
@@ -84,7 +84,7 @@ jobs:
         with:
           flutter-version: '3.24.5'
           channel: stable
-          cache: true
+          cache: false
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
       - run: flutter build macos --release
