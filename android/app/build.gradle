@@ -39,6 +39,15 @@ android {
     }
 }
 
+
+// Workaround: Gradle consistent-resolution serialization bug with
+// kotlin-stdlib-common platform variants (Corrupt serialized resolution result).
+configurations.all {
+    resolutionStrategy {
+        exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-common'
+    }
+}
+
 flutter {
     source = "../.."
 }
