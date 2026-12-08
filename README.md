@@ -10,7 +10,7 @@
 ## Highlights
 
 - **100% local SQLite database** — all master data & transactions are stored on-device, fully usable offline. Backup/restore via JSON export.
-- **No password on fresh install.** The app opens directly. The owner can *optionally* enable a lock later in **Settings → Keamanan** with a fully **custom PIN (4–8 digits), custom 3×3 pattern, or biometric (fingerprint/Face ID)** with fallback.
+- **No password on fresh install.** The app opens directly. The owner can *optionally* enable a lock later in **Settings → Keamanan** with a fully **custom PIN (4–8 digits), custom 3×3 pattern, or biometric (fingerprint/Face ID)** with fallback — and can turn it off again anytime.
 - **Owner vs Cashier modes** — a separate cashier PIN unlocks a restricted role: no cost price, no profit reports, no void/edit/delete. Every sensitive action lands in the **audit log** (who, when, what).
 - **Three-level feature menu** — Level 1 (daily selling), Level 2 (customers, expenses, reports, suppliers), Level 3 (AI, multi-store, integrations, security) so the app never overwhelms with every feature at once.
 - **Command Center** — real-time dashboard, global search (products / customers / invoice numbers / transactions / suppliers), notification center (low stock, expiry, supplier debt due, kasbon overdue, security alerts), dark-mode toggle, backup center.

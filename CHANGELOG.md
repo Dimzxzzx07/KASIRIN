@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.0 — 2026-12-09
+
+### Lock flow rework (user request)
+- **Fresh install now opens WITHOUT any password** — no PIN/pattern/biometric prompt on first run.
+- The lock is fully optional and **customizable in Settings → Keamanan**:
+  - create your own PIN (4–8 digits of your choice),
+  - draw your own 3×3 pattern (min 4 dots),
+  - enable biometric (fingerprint/Face ID) with PIN/pattern fallback,
+  - one master switch "Kunci aplikasi" — OFF means the app always opens without a password.
+- Separate cashier PIN (restricted role) and a danger-zone to wipe all keys back to password-free mode.
+- Onboarding no longer asks for any credentials; it only collects store identity.
+- Pattern/PIN setup dialogs rewritten (two-phase confirm), lockout cooldown on 5 wrong attempts kept.
+
+### Other
+- Hardened compile issues (type-safe folds, chart axis labels, import paths).
+- CI artifacts rebuilt for all platforms on the v1.1.0 release.
+
 ## 1.0.0 — 2026-12-09
 
 Initial release.

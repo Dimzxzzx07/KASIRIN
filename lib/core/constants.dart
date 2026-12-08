@@ -1,7 +1,7 @@
 /// Branding, sponsor and application-wide constants.
 class App {
   static const String name = 'KASIRIN';
-  static const String version = '1.0.0';
+  static const String version = '1.1.0';
   static const String tagline = 'Kasir Pintar Warung & Toko';
 
   /// Official sponsor — shown on splash, lock screen, sidebar, about page,
