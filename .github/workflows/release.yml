@@ -28,7 +28,12 @@ jobs:
           cache: false
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
-      - run: flutter build apk --release
+      - name: Configure local.properties
+        run: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" >> android/local.properties
+          echo "flutter.sdk=$(dirname $(dirname $(command -v flutter)))" >> android/local.properties
+      - name: Gradle build with stacktrace
+        run: cd android && ./gradlew :app:assembleRelease --stacktrace --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: android-apk
