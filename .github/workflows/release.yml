@@ -1,0 +1,133 @@
+name: Release Builds
+
+# Builds native binaries for Android, iOS, Windows, Linux and macOS and
+# attaches them to the GitHub Release matching the pushed tag (v*).
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart run flutter_launcher_icons
+      - run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+
+  windows:
+    name: Windows Desktop
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart run flutter_launcher_icons
+      - run: flutter build windows --release
+      - name: Zip bundle
+        run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath Kasirin-windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-zip
+          path: Kasirin-windows.zip
+
+  linux:
+    name: Linux Desktop
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build libgtk-3-dev cmake clang pkg-config
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart run flutter_launcher_icons
+      - run: flutter build linux --release
+      - name: Tar bundle
+        run: tar czf Kasirin-linux.tar.gz -C build/linux/x64/release bundle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-targz
+          path: Kasirin-linux.tar.gz
+
+  apple:
+    name: macOS + iOS
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart run flutter_launcher_icons
+      - run: flutter build macos --release
+      - name: Zip macOS app
+        run: cd build/macos/Build/Products/Release && zip -r -y "$GITHUB_WORKSPACE/Kasirin-macos.zip" kasirin.app
+      # iOS is built unsigned (no Apple developer account in CI).
+      # Sideload with AltStore/Sideloadly or sign it with your own team.
+      - run: flutter build ios --release --no-codesign
+      - name: Zip iOS runner (unsigned)
+        run: cd build/ios/iphoneos && zip -r -y "$GITHUB_WORKSPACE/Kasirin-ios-unsigned.zip" Runner.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-zip
+          path: Kasirin-macos.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-unsigned-zip
+          path: Kasirin-ios-unsigned.zip
+
+  release:
+    name: Attach binaries to GitHub Release
+    needs: [android, windows, linux, apple]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Rename artifacts
+        run: |
+          cp artifacts/android-apk/app-release.apk KASIRIN-android.apk || true
+          cp artifacts/windows-zip/Kasirin-windows.zip Kasirin-windows.zip || true
+          cp artifacts/linux-targz/Kasirin-linux.tar.gz Kasirin-linux.tar.gz || true
+          cp artifacts/macos-zip/Kasirin-macos.zip Kasirin-macos.zip || true
+          cp artifacts/ios-unsigned-zip/Kasirin-ios-unsigned.zip Kasirin-ios-unsigned.zip || true
+          ls -la
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            KASIRIN-android.apk
+            Kasirin-windows.zip
+            Kasirin-linux.tar.gz
+            Kasirin-macos.zip
+            Kasirin-ios-unsigned.zip
+          body_path: RELEASE_NOTES.md
+          fail_on_unmatched_files: false

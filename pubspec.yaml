@@ -1,0 +1,74 @@
+name: kasirin
+description: "KASIRIN - Smart POS & Warung Management. Sponsored by Pramuka Ambalan Habibie & Ainun - SMK Tri Dharma 2 Bogor."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # State management & utilities
+  provider: ^6.1.2
+  uuid: ^4.5.1
+  crypto: ^3.0.5
+  intl: ^0.19.0
+  http: ^1.2.2
+  connectivity_plus: ^6.0.5
+  # Local SQLite database (mobile + desktop)
+  sqflite: ^2.3.3
+  sqflite_common_ffi: ^2.3.3
+  path: ^1.9.0
+  path_provider: ^2.1.4
+  shared_preferences: ^2.3.2
+  flutter_secure_storage: ^9.2.2
+  # Security / lock screen
+  local_auth: ^2.2.0
+  # Barcode scanning & generation
+  mobile_scanner: ^5.2.3
+  barcode: ^2.2.8
+  barcode_widget: ^2.0.4
+  # Charts (AI function-calling chart renderer, 10 types)
+  fl_chart: ^0.69.0
+  # PDF, printing & thermal printer
+  pdf: ^3.11.1
+  printing: ^5.13.2
+  esc_pos_utils_plus: ^2.0.3
+  print_bluetooth_thermal: ^1.0.3
+  share_plus: ^10.0.0
+  file_picker: ^8.1.3
+  # Sound alarm (low stock "tit" alarm)
+  audioplayers: ^6.1.0
+  # Desktop window management
+  window_manager: ^0.4.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+  adaptive_icon_background: "#4E342E"
+  adaptive_icon_foreground: "assets/icon/app_icon.png"
+  windows:
+    generate: true
+    image_path: "assets/icon/app_icon.png"
+    icon_size: 256
+  macos:
+    generate: true
+    image_path: "assets/icon/app_icon.png"
+  linux:
+    generate: true
+    image_path: "assets/icon/app_icon.png"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/
+    - assets/images/
+    - assets/sounds/
