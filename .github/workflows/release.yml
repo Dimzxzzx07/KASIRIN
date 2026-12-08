@@ -28,12 +28,7 @@ jobs:
           cache: false
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
-      - name: Configure local.properties
-        run: |
-          echo "sdk.dir=$ANDROID_SDK_ROOT" >> android/local.properties
-          echo "flutter.sdk=$(dirname $(dirname $(command -v flutter)))" >> android/local.properties
-      - name: Gradle build with stacktrace
-        run: cd android && ./gradlew :app:assembleRelease --stacktrace --no-daemon
+      - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
           name: android-apk
@@ -41,7 +36,7 @@ jobs:
 
   windows:
     name: Windows Desktop
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -61,10 +56,10 @@ jobs:
 
   linux:
     name: Linux Desktop
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y ninja-build libgtk-3-dev cmake clang pkg-config
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build libgtk-3-dev cmake clang pkg-config libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.5'
