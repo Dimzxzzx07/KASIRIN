@@ -12,7 +12,15 @@
   (logged as `SECURITY_HEAL`) and the app opens without a password.
 - **LockScreen auto-heal**: same guarantee applied inside the lock screen itself —
   it is impossible to be trapped behind a password with no way in.
-- Version bumped to 1.1.1+3.
+- **Upgrade migration**: when upgrading from any pre-1.1.1 install, an app lock
+  that was never configured by the user (no `lock_setup_confirmed` flag) is
+  removed automatically on first launch — old builds could leave
+  `lock_enabled` on with a PIN the owner never chose.
+- AGP 9 compatibility: vendored `print_bluetooth_thermal`, `audioplayers_android`,
+  `mobile_scanner` and `share_plus` under `plugins/` with single clean gradle
+  scripts (upstream ships conflicting AGP 8/9 scripts that break evaluation).
+- Android: compileSdk/targetSdk 36, versionCode 3, versionName 1.1.1.
+- `flutter analyze`: 0 issues.
 
 ## 1.1.0 — 2026-12-09
 

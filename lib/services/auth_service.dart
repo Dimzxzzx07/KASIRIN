@@ -61,6 +61,7 @@ class AuthService {
   // ---------- Setup (custom passwords) ----------
   static Future<void> savePin(String pin) async {
     await R.i.setSetting(SK.lockPinHash, _hash(pin));
+    await R.i.setBool(SK.lockSetupConfirmed, true);
     await R.i.logAudit('SECURITY', 'PIN aplikasi diatur/diubah');
   }
 
@@ -71,6 +72,7 @@ class AuthService {
 
   static Future<void> savePattern(List<int> pattern) async {
     await R.i.setSetting(SK.lockPatternHash, _hash(pattern.join('-')));
+    await R.i.setBool(SK.lockSetupConfirmed, true);
     await R.i.logAudit('SECURITY', 'Pola aplikasi diatur/diubah');
   }
 

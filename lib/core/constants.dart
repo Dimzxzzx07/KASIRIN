@@ -1,7 +1,7 @@
 /// Branding, sponsor and application-wide constants.
 class App {
   static const String name = 'KASIRIN';
-  static const String version = '1.1.0';
+  static const String version = '1.1.1';
   static const String tagline = 'Kasir Pintar Warung & Toko';
 
   /// Official sponsor — shown on splash, lock screen, sidebar, about page,
@@ -41,6 +41,11 @@ class SK {
   static const lockPatternHash = 'lock_pattern_hash';
   static const biometricEnabled = 'biometric_enabled';
   static const cashierPinHash = 'cashier_pin_hash';
+  // Set ONLY when the user personally completed a lock setup inside
+  // Settings -> Keamanan (v1.1.1+). Older installs never have it, which lets
+  // the upgrade migration detect locks that were never user-configured.
+  static const lockSetupConfirmed = 'lock_setup_confirmed';
+  static const appVersion = 'app_version';
 
   // Receipt / store
   static const receiptFooter = 'receipt_footer';

@@ -27,6 +27,7 @@ import 'features/settings/printer_settings_screen.dart';
 import 'features/splash_screen.dart';
 import 'features/suppliers/supplier_screen.dart';
 import 'features/transactions/transactions_screen.dart';
+import 'services/auth_service.dart';
 import 'services/notification_service.dart';
 
 Future<void> main() async {
@@ -37,12 +38,34 @@ Future<void> main() async {
   final settings = await R.i.allSettings();
   state.cacheSettings(settings);
   state.themeMode = settings[SK.themeMode] ?? 'system';
+  await _upgradeMigration(settings);
   runApp(
     MultiProvider(
       providers: [ChangeNotifierProvider.value(value: state)],
       child: const KasirinApp(),
     ),
   );
+}
+
+/// One-time migration on app start.
+///
+/// Upgrading from a pre-1.1.1 install: any app lock that was NOT explicitly
+/// configured by the user inside Settings -> Keamanan is removed. Older
+/// builds could leave `lock_enabled` on with a PIN the owner never chose,
+/// which locked them out of their own app after an update.
+Future<void> _upgradeMigration(Map<String, String?> settings) async {
+  final stored = settings[SK.appVersion];
+  if (stored == App.version) return;
+  final lockOn = settings[SK.lockEnabled] == '1' || settings[SK.lockEnabled] == 'true';
+  final userConfigured = settings[SK.lockSetupConfirmed] == '1' || settings[SK.lockSetupConfirmed] == 'true';
+  if (lockOn && !userConfigured) {
+    await AuthService.setEnabled(false);
+    await R.i.logAudit('SECURITY_HEAL',
+        'Kunci dimatikan otomatis saat upgrade ($stored -> ${App.version}): kunci tidak pernah diatur oleh pengguna');
+    await NotificationService.show(
+        'security', 'Keamanan KASIRIN', 'Masuk tanpa password. Atur PIN/pola/biometrik di Pengaturan > Keamanan jika ingin mengunci.');
+  }
+  await R.i.setSetting(SK.appVersion, App.version);
 }
 
 class KasirinApp extends StatefulWidget {

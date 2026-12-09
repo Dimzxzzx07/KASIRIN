@@ -19,6 +19,13 @@ subprojects {
         if (project.hasProperty("android")) {
             project.android.compileSdk = 36
         }
+        // The build environment ships an NDK stub (no real toolchain), so the
+        // optional native-debug-symbol-table extraction has nothing to extract.
+        // APK functionality is unaffected; only the Play Store symbol archive
+        // is skipped.
+        project.tasks.configureEach { t ->
+            if (t.name.contains('NativeSymbolTables')) { t.enabled = false }
+        }
     }
 }
 subprojects {
