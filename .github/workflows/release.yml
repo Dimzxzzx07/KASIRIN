@@ -33,7 +33,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: build/app/outputs/flutter-apk/app-release.apk
-          tag_name: ${{ github.event.release.tag_name || 'v1.1.0' }}
+          tag_name: ${{ github.event.release.tag_name || github.ref_name }}
 
   windows:
     name: Windows (x64)
@@ -56,7 +56,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: KASIRIN-windows-x64.zip
-          tag_name: ${{ github.event.release.tag_name || 'v1.1.0' }}
+          tag_name: ${{ github.event.release.tag_name || github.ref_name }}
 
   linux:
     name: Linux (x64)
@@ -82,7 +82,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: build/KASIRIN-linux-x64.tar.gz
-          tag_name: ${{ github.event.release.tag_name || 'v1.1.0' }}
+          tag_name: ${{ github.event.release.tag_name || github.ref_name }}
 
   macos_ios:
     name: macOS app + iOS (unsigned IPA)
@@ -115,4 +115,4 @@ jobs:
           files: |
             build/macos/Build/Products/Release/KASIRIN-macos.zip
             KASIRIN-ios-unsigned.ipa
-          tag_name: ${{ github.event.release.tag_name || 'v1.1.0' }}
+          tag_name: ${{ github.event.release.tag_name || github.ref_name }}
