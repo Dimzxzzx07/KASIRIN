@@ -61,6 +61,10 @@ jobs:
           flutter-version: 3.50.2
           cache: true
       - run: flutter create --platforms=linux .
+      # Flutter's template treats warnings as errors; flutter_secure_storage_linux
+      # bundles an older nlohmann/json.hpp that trips -Wdeprecated-literal-operator
+      # on GCC 15. Drop -Werror so third-party plugin headers compile cleanly.
+      - run: sed -i 's/-Wall -Werror)/-Wall)/' linux/CMakeLists.txt
       - run: flutter pub get
       - run: flutter build linux --release
       - run: |
