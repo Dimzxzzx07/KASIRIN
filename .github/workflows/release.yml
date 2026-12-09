@@ -46,6 +46,10 @@ jobs:
           flutter-version: 3.50.2
           cache: true
       - run: flutter create --platforms=windows .
+      # local_auth_windows still compiles with /await (experimental coroutines),
+      # which MSVC 18 hard-fails with STL1011. The plugin works fine; silence the
+      # deprecation assert for all targets (including generated plugin projects).
+      - run: sed -i '1a add_compile_definitions(_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)' windows/CMakeLists.txt
       - run: flutter pub get
       - run: flutter build windows --release
       - run: powershell Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath KASIRIN-windows-x64.zip
