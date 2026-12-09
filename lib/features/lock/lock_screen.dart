@@ -43,9 +43,23 @@ class _LockScreenState extends State<LockScreen> {
     _hasPattern = await AuthService.hasPattern();
     _hasCashierPin = await AuthService.hasCashierPin();
     if (!mounted) return;
+    // SAFETY NET: if there is no usable way to unlock this screen
+    // (no PIN, no pattern, biometric off/unavailable), never trap the
+    // user — heal the stale lock flag and go straight to the app.
+    if (!_hasPin && !_hasPattern && !(_bioEnabled && _bioAvailable)) {
+      await AuthService.setEnabled(false);
+      await R.i.logAudit('SECURITY_HEAL', 'Kunci dimatikan otomatis: tidak ada kredensial yang bisa dipakai');
+      if (!mounted) return;
+      Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (_) => const HomeShell()), (r) => false);
+      return;
+    }
     setState(() {});
     if (_method == LockMethods.biometric && _bioEnabled && _bioAvailable) {
       _tryBiometric();
+    } else if (_method == LockMethods.pattern && !_hasPattern && _hasPin) {
+      setState(() => _method = LockMethods.pin);
+    } else if (_method == LockMethods.pin && !_hasPin && _hasPattern) {
+      setState(() => _method = LockMethods.pattern);
     }
   }
 

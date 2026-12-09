@@ -1,7 +1,7 @@
 name: kasirin
 description: "KASIRIN - Offline-first POS / cashier application for Android, iOS and Desktop. Sponsored by Pramuka Ambalan Habibie & Ainun - Pangkalan SMK Tri Dharma 2 Bogor."
 publish_to: "none"
-version: 1.1.0+2
+version: 1.1.1+3
 
 environment:
   sdk: ">=3.13.0 <4.0.0"
@@ -51,6 +51,19 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0
+
+# The published print_bluetooth_thermal package ships two conflicting gradle scripts
+# (Groovy for AGP 8 and Kotlin DSL for AGP 9) that break evaluation under AGP 9.x.
+# A cleaned single-script vendored copy lives in plugins/ (BSD-3-Clause, upstream kept).
+dependency_overrides:
+  print_bluetooth_thermal:
+    path: plugins/print_bluetooth_thermal
+  audioplayers_android:
+    path: plugins/audioplayers_android
+  mobile_scanner:
+    path: plugins/mobile_scanner
+  share_plus:
+    path: plugins/share_plus
 
 flutter:
   uses-material-design: true

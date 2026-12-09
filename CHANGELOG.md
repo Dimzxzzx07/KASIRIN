@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.1 — 2026-12-09
+
+### Anti-lockout safety net (hotfix)
+- The previously distributed APK (built 2026-12-08 19:38 UTC) was compiled from a
+  pre-fix working tree and could still show a password prompt at startup. Rebuilt
+  from the fixed source.
+- **Splash auto-heal**: the lock screen can now only appear when a *usable*
+  credential exists (PIN, pattern, or working biometric). If the lock flag is on
+  but nothing can actually be verified, the flag is automatically turned OFF
+  (logged as `SECURITY_HEAL`) and the app opens without a password.
+- **LockScreen auto-heal**: same guarantee applied inside the lock screen itself —
+  it is impossible to be trapped behind a password with no way in.
+- Version bumped to 1.1.1+3.
+
 ## 1.1.0 — 2026-12-09
 
 ### Lock flow rework (user request)

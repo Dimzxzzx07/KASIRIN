@@ -1,0 +1,43 @@
+// Vendored copy of share_plus 10.1.4 (MIT, (c) fluttercommunity.dev)
+// Changes vs upstream:
+//  - removed the buildscript classpath pinned to AGP 8.3.1 (host app provides AGP 9)
+//  - removed `apply plugin: 'kotlin-android'` — AGP 9 provides built-in Kotlin support
+//    and REJECTS the explicit plugin application
+//  - `kotlinOptions` replaced by the top-level `kotlin { compilerOptions }` DSL,
+//    `lintOptions` replaced by `lint` (both removed in AGP 9)
+group 'dev.fluttercommunity.plus.share'
+version '1.0-SNAPSHOT'
+
+apply plugin: 'com.android.library'
+
+android {
+    compileSdk 36
+
+    namespace 'dev.fluttercommunity.plus.share'
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        minSdk 19
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    lint {
+        disable 'InvalidPackage'
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+dependencies {
+    implementation "org.jetbrains.kotlin:kotlin-stdlib"
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.annotation:annotation:1.8.2'
+}

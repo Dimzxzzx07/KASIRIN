@@ -1,0 +1,4 @@
+# Vendored copy: exclude from the host app analyzer (upstream code kept as-is).
+include: package:flutter_lints/flutter.yaml
+analyzer:
+  exclude: ["**"]

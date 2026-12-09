@@ -1,0 +1,44 @@
+// Vendored copy of audioplayers_android 5.3.0 (MIT, (c) Blue Fire team / luansantiago)
+// Original pub.dev package applies the `de.mannodermaus.android-junit5` test plugin and
+// its own buildscript classpath pinned to AGP 7.3.1, which cannot be evaluated under
+// AGP 9.x (BaseExtension cast failure). Test-only; removed here. The Kotlin/AGP versions
+// now come from the host app (see root android/build.gradle normalization).
+group 'xyz.luan.audioplayers'
+version '1.0-SNAPSHOT'
+
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'xyz.luan.audioplayers'
+    compileSdk 36
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    defaultConfig {
+        minSdkVersion 24
+    }
+
+    lint {
+        disable 'InvalidPackage'
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+dependencies {
+    implementation "androidx.core:core-ktx:1.9.0"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4"
+}

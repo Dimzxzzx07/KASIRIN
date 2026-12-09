@@ -34,12 +34,11 @@ packages:
     source: hosted
     version: "6.8.1"
   audioplayers_android:
-    dependency: transitive
+    dependency: "direct overridden"
     description:
-      name: audioplayers_android
-      sha256: f5ff5b15620fbab8cb0849e9636c48e2b96c3f0f71723bbbe2ad3c761b205f05
-      url: "https://pub.dev"
-    source: hosted
+      path: "plugins/audioplayers_android"
+      relative: true
+    source: path
     version: "5.3.0"
   audioplayers_darwin:
     dependency: transitive
@@ -555,10 +554,9 @@ packages:
   mobile_scanner:
     dependency: "direct main"
     description:
-      name: mobile_scanner
-      sha256: d234581c090526676fd8fab4ada92f35c6746e3fb4f05a399665d75a399fb760
-      url: "https://pub.dev"
-    source: hosted
+      path: "plugins/mobile_scanner"
+      relative: true
+    source: path
     version: "5.2.3"
   native_toolchain_c:
     dependency: transitive
@@ -707,10 +705,9 @@ packages:
   print_bluetooth_thermal:
     dependency: "direct main"
     description:
-      name: print_bluetooth_thermal
-      sha256: "2b26ba9328c52ad9d0caaefaf94b40f754005677b3c5ac899f56b857cbaec645"
-      url: "https://pub.dev"
-    source: hosted
+      path: "plugins/print_bluetooth_thermal"
+      relative: true
+    source: path
     version: "1.2.5"
   printing:
     dependency: "direct main"
@@ -771,10 +768,9 @@ packages:
   share_plus:
     dependency: "direct main"
     description:
-      name: share_plus
-      sha256: fce43200aa03ea87b91ce4c3ac79f0cecd52e2a7a56c7a4185023c271fbfa6da
-      url: "https://pub.dev"
-    source: hosted
+      path: "plugins/share_plus"
+      relative: true
+    source: path
     version: "10.1.4"
   share_plus_platform_interface:
     dependency: transitive

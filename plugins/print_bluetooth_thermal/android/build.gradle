@@ -1,0 +1,35 @@
+// Vendored copy of print_bluetooth_thermal 1.2.5 (BSD-3-Clause, (c) Andres Perez Melo)
+// Original pub.dev package ships BOTH a legacy Groovy build.gradle (AGP 8.1.0) and a
+// Kotlin build.gradle.kts (AGP 9.0.1), each with their own conflicting buildscript
+// classpath. Under AGP 9.x that combination breaks project evaluation
+// ("kotlin-android plugin requires one of the Android Gradle plugins"). This vendored
+// copy keeps a single, AGP-9-friendly script without any buildscript classpath so the
+// version comes from the host app (see root android/build.gradle normalization).
+group = "app.web.groons.print_bluetooth_thermal"
+version = "1.0-SNAPSHOT"
+
+apply plugin: "com.android.library"
+
+android {
+    namespace = "app.web.groons.print_bluetooth_thermal"
+    compileSdk = 36
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main.java.srcDirs += "src/main/kotlin"
+    }
+
+    defaultConfig {
+        minSdk = 24
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
