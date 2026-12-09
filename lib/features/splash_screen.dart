@@ -27,16 +27,20 @@ class _SplashScreenState extends State<SplashScreen> {
   Future<void> _decide() async {
     await Future.delayed(const Duration(milliseconds: 1400));
     if (!mounted) return;
-    await R.i.logAudit('APP_START', 'KASIRIN dibuka');
-    final onboarded = await R.i.getBool(SK.onboarded, false);
-    Widget next;
-    if (!onboarded) {
-      // FRESH INSTALL: no password at all, straight to setup.
-      next = const OnboardingScreen();
-    } else if (await _lockReachable()) {
-      next = const LockScreen();
-    } else {
-      next = const HomeShell();
+    // Safe default: go straight to the app. Any routing error must never
+    // leave the user stuck on a blank screen.
+    Widget next = const HomeShell();
+    try {
+      await R.i.logAudit('APP_START', 'KASIRIN dibuka');
+      final onboarded = await R.i.getBool(SK.onboarded, false);
+      if (!onboarded) {
+        // FRESH INSTALL: no password at all, straight to setup.
+        next = const OnboardingScreen();
+      } else if (await _lockReachable()) {
+        next = const LockScreen();
+      }
+    } catch (e) {
+      debugPrint('Splash routing error (fallback to home): $e');
     }
     if (!mounted) return;
     Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (_) => next), (r) => false);
@@ -67,7 +71,8 @@ class _SplashScreenState extends State<SplashScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Spacer(),
-            Image.asset('assets/images/logo.png', width: 120, height: 120),
+            Image.asset('assets/images/logo.png', width: 120, height: 120,
+                errorBuilder: (_, __, ___) => const Icon(Icons.point_of_sale, size: 104, color: Color(0xFFF9A825))),
             const SizedBox(height: 18),
             Text(App.name, style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w900, letterSpacing: 3)),
             Text(App.tagline, style: TextStyle(color: Theme.of(context).hintColor)),

@@ -17,6 +17,10 @@ class NotificationService {
     _ready = true;
   }
 
+  /// Test hook: widget tests share statics across testWidgets cases, so a
+  /// test that needs init() to run again must reset this flag first.
+  static void resetForTest() => _ready = false;
+
   static Future<void> show(String type, String title, String body) async {
     if (!_ready) return;
     const details = NotificationDetails(

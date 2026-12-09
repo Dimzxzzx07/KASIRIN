@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart' as sqflite;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -7,10 +9,25 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 class DBHelper {
   static Database? _db;
 
+  /// Widget tests must set this to true: sqflite's ffi isolate-based factory
+  /// communicates via port messages that FakeAsync cannot process. The
+  /// no-isolate factory runs SQLite in the calling isolate instead
+  /// (officially recommended for testWidgets). Production code never
+  /// touches this flag.
+  static bool ffiNoIsolate = false;
+
   static Future<void> init() async {
-    sqfliteFfiInit();
-    databaseFactory = databaseFactoryFfi;
-    final dir = await databaseFactory.getDatabasesPath();
+    // IMPORTANT: use the FFI factory ONLY on desktop platforms.
+    // On Android/iOS the sqflite native implementation (bundled with the
+    // sqflite plugin) must be used — forcing FFI on mobile crashed the app
+    // before the first frame rendered (blank white screen), because the
+    // sqlite3 shared library is not loadable that way on mobile devices.
+    if (Platform.isWindows || Platform.isMacOS || Platform.isLinux) {
+      sqfliteFfiInit();
+      databaseFactory =
+          ffiNoIsolate ? databaseFactoryFfiNoIsolate : databaseFactoryFfi;
+    }
+    final dir = await sqflite.getDatabasesPath();
     _db = await sqflite.openDatabase(
       p.join(dir, 'kasirin.db'),
       version: 1,
@@ -19,6 +36,16 @@ class DBHelper {
   }
 
   static Database get db => _db!;
+
+  /// Close and release the current connection (used by tests and backup
+  /// restore). The next [init] call re-opens the database.
+  static Future<void> close() async {
+    final d = _db;
+    _db = null;
+    try {
+      await d?.close();
+    } catch (_) {}
+  }
 
   static Future<void> _onCreate(Database db, int version) async {
     const tables = [
