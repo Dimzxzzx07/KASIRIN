@@ -13,6 +13,18 @@ subprojects {
     project.evaluationDependsOn(":app")
 }
 
+// Some third-party Flutter plugins pin an older compileSdk in their own
+// build.gradle while their transitive AndroidX/lifecycle dependencies are
+// built against SDK 36, which fails the AarMetadata check. Normalize every
+// Android module (including plugin subprojects) to compileSdk 36.
+subprojects {
+    afterEvaluate { project ->
+        if (project.hasProperty("android")) {
+            project.android.compileSdk = 36
+        }
+    }
+}
+
 tasks.register("clean", Delete) {
     delete rootProject.buildDir
 }

@@ -8,6 +8,11 @@ on:
     types: [published]
   workflow_dispatch:
 
+# Needed so softprops/action-gh-release can upload build artifacts
+# to the release page with the default GITHUB_TOKEN.
+permissions:
+  contents: write
+
 jobs:
   android:
     name: Android APK
