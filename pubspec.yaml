@@ -41,7 +41,7 @@ dependencies:
   esc_pos_utils_plus: ^2.0.3
   print_bluetooth_thermal: ^1.0.9
   # Security: PIN / pattern / biometric lock (optional, configured in-app)
-  local_auth: ^2.3.0
+  local_auth: ^3.0.2
   # Notifications & alert sound (low stock "tit" 5x)
   flutter_local_notifications: ^17.2.3
   audioplayers: ^6.1.0
