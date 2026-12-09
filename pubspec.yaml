@@ -65,6 +65,10 @@ dependency_overrides:
     path: plugins/mobile_scanner
   share_plus:
     path: plugins/share_plus
+  # Pre-JNI Android implementations (the newer rewrites embed jni natives and
+  # force a multi-GB NDK download for a feature this app never uses).
+  path_provider_android: 2.2.10
+  shared_preferences_android: 2.4.10
 
 flutter:
   uses-material-design: true
@@ -72,3 +76,7 @@ flutter:
     - assets/images/logo.png
     - assets/images/logo_watermark.png
     - assets/sounds/tit.wav
+
+# Keep the battle-tested non-JNI Android implementations of these plugins.
+# The 2.3+/2.5+ rewrites embed jni natives and force a ~3GB NDK download;
+# the older implementations are fully functional and match the release APK.
