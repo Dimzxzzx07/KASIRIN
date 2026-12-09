@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/utils.dart';
 import '../../data/models.dart';
 import '../../data/repo.dart';
 import '../../widgets/common.dart';
+import '../../data/repo_ext.dart';
 
 /// Supplier management: profiles, cross-supplier price comparison
 /// (cheapest highlight + diff), credit debts & due alerts.
@@ -14,7 +15,7 @@ class SupplierScreen extends StatefulWidget {
 }
 
 class _SupplierScreenState extends State<SupplierScreen> {
-  Future<void> _reload() => setState(() {});
+  Future<void> _reload() async { setState(() {}); }
 
   Future<void> _addSupplier() async {
     final name = TextEditingController();
@@ -81,7 +82,7 @@ class _SupplierScreenState extends State<SupplierScreen> {
                           title: Text('${r['sname']} ${cheapest ? '- PALING MURAH' : ''}', style: TextStyle(fontWeight: cheapest ? FontWeight.w800 : FontWeight.w400)),
                           subtitle: Text('Modal ${rp((r['cost_price'] as num?) ?? 0)} - term ${(r['term_days'] as int?) ?? 0} hari'),
                           trailing: cheapest
-                              ? const Badge('TERMURAH')
+                              ? const BadgePill('TERMURAH')
                               : Text('+${numId((r['diff_pct'] as num?) ?? 0)}%', style: const TextStyle(color: Color(0xFFC62828), fontWeight: FontWeight.w700)),
                         );
                       }),
@@ -121,12 +122,12 @@ class _SupplierScreenState extends State<SupplierScreen> {
                 title: Text('${d['sname'] ?? '-'} - ${d['ref']}'),
                 subtitle: Text('Sisa ${rp(remaining)}${due != null && due.isNotEmpty ? ' - tempo ${fmtDate(DateTime.parse(due))}' : ''}'),
                 trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                  if (near && remaining > 0) const Badge('TEMPO!', color: Color(0xFFC62828)),
+                  if (near && remaining > 0) const BadgePill('TEMPO!', color: Color(0xFFC62828)),
                   TextButton(
                     onPressed: remaining <= 0
                         ? null
                         : () async {
-                            await R.i.paySupplierDebt(d['id'] as int, remaining);
+                            await R.i.paySupplierDebt(d['id'] as int, remaining.toDouble());
                             if (b.mounted) Navigator.pop(b);
                             _reload();
                           },
@@ -144,11 +145,13 @@ class _SupplierScreenState extends State<SupplierScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Supplier')),
-      actions: [
-        IconButton(onPressed: _compare, icon: const Icon(Icons.compare_arrows), tooltip: 'Bandingkan Harga'),
-        IconButton(onPressed: _debts, icon: const Icon(Icons.account_balance_wallet_outlined), tooltip: 'Utang Supplier'),
-      ],
+      appBar: AppBar(
+        title: const Text('Supplier'),
+        actions: [
+          IconButton(onPressed: _compare, icon: const Icon(Icons.compare_arrows), tooltip: 'Bandingkan Harga'),
+          IconButton(onPressed: _debts, icon: const Icon(Icons.account_balance_wallet_outlined), tooltip: 'Utang Supplier'),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(onPressed: _addSupplier, icon: const Icon(Icons.add), label: const Text('Supplier')),
       body: FutureBuilder<List<Supplier>>(
         future: R.i.suppliers(),

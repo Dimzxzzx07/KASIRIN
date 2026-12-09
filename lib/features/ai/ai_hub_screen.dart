@@ -1,13 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../../core/constants.dart';
-import '../../core/utils.dart';
 import '../../data/models.dart';
 import '../../data/repo.dart';
 import '../../services/ai_service.dart';
 import '../../widgets/charts.dart';
 import '../../widgets/common.dart';
+import '../../data/repo_ext.dart';
 
 /// AI Center: Gemini chat that reads REAL SQLite data via function
 /// calling, renders 10 chart types, restock forecast, fraud monitor

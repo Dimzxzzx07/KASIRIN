@@ -1,5 +1,5 @@
 import 'package:path/path.dart' as p;
-import 'package:sqflite/sqflite.dart';
+import 'package:sqflite/sqflite.dart' as sqflite;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 /// Local SQLite database. Works on Android, iOS and all desktop platforms
@@ -11,7 +11,7 @@ class DBHelper {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
     final dir = await databaseFactory.getDatabasesPath();
-    _db = await databaseFactory.openDatabase(
+    _db = await sqflite.openDatabase(
       p.join(dir, 'kasirin.db'),
       version: 1,
       onCreate: _onCreate,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/utils.dart';
 import '../../data/models.dart';
@@ -111,7 +111,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
                         leading: CircleAvatar(child: Text(c.name.isNotEmpty ? c.name[0].toUpperCase() : '?')),
                         title: Text(c.name, style: const TextStyle(fontWeight: FontWeight.w700)),
                         subtitle: Text('${c.visitCount}x kunjungan - ${rp(c.totalSpent)}'),
-                        trailing: Badge('${c.points} poin'),
+                        trailing: BadgePill('${c.points} poin'),
                       ),
                     );
                   },

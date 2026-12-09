@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/utils.dart';
 import '../../data/models.dart';
 import '../../data/repo.dart';
 import '../../widgets/common.dart';
+import '../../data/repo_ext.dart';
 
 /// Stock Opname: physical count with automatic diff calculation and
 /// reason recording; finalize applies corrections to product stock.
@@ -133,7 +134,7 @@ class _OpnameScreenState extends State<OpnameScreen> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Badge(diff == 0 ? 'OK' : (diff > 0 ? '+$diff' : '$diff'), color: diff == 0 ? const Color(0xFF2E7D32) : (diff > 0 ? const Color(0xFF1565C0) : const Color(0xFFC62828))),
+                BadgePill(diff == 0 ? 'OK' : (diff > 0 ? '+$diff' : '$diff'), color: diff == 0 ? const Color(0xFF2E7D32) : (diff > 0 ? const Color(0xFF1565C0) : const Color(0xFFC62828))),
               ]),
               if (diff != 0)
                 TextField(

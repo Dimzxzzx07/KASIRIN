@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -9,6 +9,7 @@ import '../../core/utils.dart';
 import '../../data/models.dart';
 import '../../data/repo.dart';
 import '../../widgets/common.dart';
+import '../../data/repo_ext.dart';
 
 /// Add/edit product with:
 /// - barcode scan (mobile_scanner) -> local SQLite first
@@ -288,7 +289,7 @@ class _ProductFormScreenState extends State<ProductFormScreen> {
             title: const Text('Konsinyasi (titipan supplier)'),
             subtitle: const Text('Stok titipan: bayar ke supplier hanya saat terjual'),
             value: _consignment,
-            activeColor: const Color(0xFFF9A825),
+            activeThumbColor: const Color(0xFFF9A825),
             onChanged: (v) => setState(() => _consignment = v),
           ),
           ListTile(

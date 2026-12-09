@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import '../../core/constants.dart';
@@ -123,7 +123,7 @@ class _LockScreenState extends State<LockScreen> {
             FilledButton(
               onPressed: () async {
                 final ok = await AuthService.verifyCashierPin(entered);
-                Navigator.pop(ctx, ok);
+                if (ctx.mounted) Navigator.pop(ctx, ok);
               },
               child: const Text('OK'),
             ),
@@ -208,7 +208,7 @@ class _LockScreenState extends State<LockScreen> {
               const SizedBox(height: 10),
               const Text('KASIRIN TERKUNCI', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, letterSpacing: 2)),
               const SizedBox(height: 4),
-              Text('Masuk dengan ${_methodLabel}', style: TextStyle(color: Theme.of(context).hintColor, fontSize: 12.5)),
+              Text('Masuk dengan $_methodLabel', style: TextStyle(color: Theme.of(context).hintColor, fontSize: 12.5)),
               const SizedBox(height: 14),
               if (_error.isNotEmpty)
                 Padding(
@@ -389,7 +389,7 @@ class _PatternPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final cell = size.width / 3;
     final dotColor = dark ? const Color(0xFF4A3830) : const Color(0xFFE0D5C8);
-    final active = const Color(0xFFF9A825);
+    const active = Color(0xFFF9A825);
     final paint = Paint()
       ..color = active
       ..strokeWidth = 4
@@ -410,7 +410,7 @@ class _PatternPainter extends CustomPainter {
     if (current != null && selected.isNotEmpty) {
       path.lineTo(current!.dx, current!.dy);
     }
-    if (selected.length >= 1) canvas.drawPath(path, paint);
+    if (selected.isNotEmpty) canvas.drawPath(path, paint);
 
     // Dots
     for (int i = 0; i < 9; i++) {
@@ -418,7 +418,7 @@ class _PatternPainter extends CustomPainter {
       final on = selected.contains(i);
       canvas.drawCircle(c, 12, Paint()..color = on ? active : dotColor);
       if (on) {
-        canvas.drawCircle(c, 18, Paint()..color = active.withOpacity(.25));
+        canvas.drawCircle(c, 18, Paint()..color = active.withValues(alpha: .25));
       }
     }
   }

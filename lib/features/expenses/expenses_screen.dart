@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_state.dart';
 import '../../core/utils.dart';
 import '../../data/models.dart';
 import '../../data/repo.dart';
 import '../../widgets/common.dart';
+import 'package:provider/provider.dart';
 
 /// Expenses with public/business vs private separation (used for
 /// cash reconciliation and the general ledger).
@@ -81,7 +82,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
         amount: double.parse(amount.text),
         isPrivate: priv ? 1 : 0,
       ));
-      await R.i.logAudit('EXPENSE_ADD', '${cat}: ${rp(double.parse(amount.text))} ${priv ? '(pribadi)' : ''}');
+      await R.i.logAudit('EXPENSE_ADD', '$cat: ${rp(double.parse(amount.text))} ${priv ? '(pribadi)' : ''}');
       _load();
     }
   }

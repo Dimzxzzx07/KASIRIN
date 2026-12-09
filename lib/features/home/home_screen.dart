@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_state.dart';
@@ -7,11 +7,9 @@ import '../../core/utils.dart';
 import '../../data/models.dart';
 import '../../data/repo.dart';
 import '../../services/global_search.dart';
-import '../../services/sound_service.dart';
 import '../../widgets/common.dart';
 import '../lock/lock_screen.dart';
 import '../menu/level_menu.dart';
-import '../pos/pos_screen.dart';
 import '../reports/closing_screen.dart';
 import '../settings/settings_hub_screen.dart';
 import '../transactions/transactions_screen.dart';
@@ -193,8 +191,9 @@ class _CommandCenterState extends State<CommandCenter> {
               const Spacer(),
               TextButton(onPressed: () async {
                 await R.i.markAllRead();
-                Navigator.pop(ctx);
-                if (context.mounted) context.read<AppState>().setUnread(0);
+                if (ctx.mounted) Navigator.pop(ctx);
+                if (!mounted) return;
+                context.read<AppState>().setUnread(0);
               }, child: const Text('Tandai semua dibaca')),
             ]),
           ),

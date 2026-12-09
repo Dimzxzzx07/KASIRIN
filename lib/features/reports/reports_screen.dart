@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_state.dart';
@@ -11,6 +11,7 @@ import '../../widgets/charts.dart';
 import '../../widgets/common.dart';
 import 'closing_screen.dart';
 import 'ledger_screen.dart';
+import '../../data/models.dart';
 
 /// Reports: daily/weekly/monthly turnover, profit, payment mix, top
 /// products, targets & achievement, PDF report share (WhatsApp-ready),
@@ -77,7 +78,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
     }).toList();
     return ChartSpec(
       type: 'bar',
-      title: 'Penjualan ${_days} hari terakhir',
+      title: 'Penjualan $_days hari terakhir',
       labels: labels,
       values: _daily.map((r) => (r['t'] as num?)?.toDouble() ?? 0).toList(),
       series1: 'Omzet',
@@ -101,9 +102,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
       final v = double.tryParse(ctrl.text) ?? 0;
       _target = v;
       await switch (_period) {
-        'daily' => R.i.setSetting(SK.targetDaily, '${v.toStringAsFixed(0)}'),
-        'weekly' => R.i.setSetting(SK.targetWeekly, '${v.toStringAsFixed(0)}'),
-        _ => R.i.setSetting(SK.targetMonthly, '${v.toStringAsFixed(0)}'),
+        'daily' => R.i.setSetting(SK.targetDaily, v.toStringAsFixed(0)),
+        'weekly' => R.i.setSetting(SK.targetWeekly, v.toStringAsFixed(0)),
+        _ => R.i.setSetting(SK.targetMonthly, v.toStringAsFixed(0)),
       };
       setState(() {});
     }

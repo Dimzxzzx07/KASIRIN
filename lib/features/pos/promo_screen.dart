@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../core/constants.dart';
 import '../../core/utils.dart';
 import '../../data/models.dart';
 import '../../data/repo.dart';
@@ -15,7 +14,7 @@ class PromoScreen extends StatefulWidget {
 }
 
 class _PromoScreenState extends State<PromoScreen> {
-  Future<void> _reload() => setState(() {});
+  Future<void> _reload() async { setState(() {}); }
 
   Future<void> _add() async {
     final code = TextEditingController();
@@ -57,6 +56,7 @@ class _PromoScreenState extends State<PromoScreen> {
       }),
     );
     if (ok != true) return;
+    if (!mounted) return;
     if (code.text.trim().isEmpty || double.tryParse(value.text) == null) {
       toast(context, 'Kode dan nilai wajib diisi');
       return;

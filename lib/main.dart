@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'core/app_state.dart';
@@ -12,9 +12,7 @@ import 'features/ai/ai_hub_screen.dart';
 import 'features/customers/customers_screen.dart';
 import 'features/expenses/expenses_screen.dart';
 import 'features/home/home_screen.dart';
-import 'features/lock/lock_screen.dart';
 import 'features/menu/level_menu.dart';
-import 'features/onboarding_screen.dart';
 import 'features/pos/pos_screen.dart';
 import 'features/products/inventory_screen.dart';
 import 'features/products/product_list_screen.dart';

@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/utils.dart';
 import '../../data/repo.dart';
 import '../../services/print_service.dart';
 import '../../widgets/common.dart';
+import '../../data/repo_ext.dart';
 
 /// Automatic general ledger: journal of sales (cash/QRIS/kasbon),
 /// QRIS admin fees and expenses for a chosen date. Exportable as PDF.
@@ -35,19 +36,21 @@ class _LedgerScreenState extends State<LedgerScreen> {
   Widget build(BuildContext context) {
     final total = _rows.fold<double>(0, (s, r) => s + ((r['amount'] as num?) ?? 0));
     return Scaffold(
-      appBar: AppBar(title: const Text('Buku Besar Otomatis')),
-      actions: [
-        IconButton(
-          onPressed: () async {
-            final d = await showDatePicker(context: context, firstDate: DateTime(2020), lastDate: DateTime(2100), initialDate: _date);
-            if (d != null) {
-              _date = d;
-              _load();
-            }
-          },
-          icon: const Icon(Icons.calendar_month),
-        ),
-      ],
+      appBar: AppBar(
+        title: const Text('Buku Besar Otomatis'),
+        actions: [
+          IconButton(
+            onPressed: () async {
+              final d = await showDatePicker(context: context, firstDate: DateTime(2020), lastDate: DateTime(2100), initialDate: _date);
+              if (d != null) {
+                _date = d;
+                _load();
+              }
+            },
+            icon: const Icon(Icons.calendar_month),
+          ),
+        ],
+      ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : Column(children: [

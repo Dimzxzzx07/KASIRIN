@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
-import '../../core/constants.dart';
 import '../../core/app_state.dart';
 import '../../core/utils.dart';
 import '../../data/models.dart';
@@ -9,6 +8,7 @@ import '../../data/repo.dart';
 import '../../widgets/common.dart';
 import 'hold_screen.dart';
 import 'payment_screen.dart';
+import 'package:provider/provider.dart';
 
 /// POS / Kasir: product grid with live search, category filter, barcode
 /// scanning, +qty repeat-tap cart, hold transactions and promo codes.
@@ -136,6 +136,7 @@ class _PosScreenState extends State<PosScreen> {
       ),
     );
     if (result == null) return;
+    if (!mounted) return;
     if (result['action'] == 'hold') {
       setState(() {
         _cart.clear();
@@ -189,6 +190,7 @@ class _PosScreenState extends State<PosScreen> {
       }
     }
     await R.i.deleteHold(hold['id'] as int);
+    if (!mounted) return;
     toast(context, 'Transaksi dilanjutkan');
   }
 
@@ -293,7 +295,7 @@ class _PosScreenState extends State<PosScreen> {
                                 ),
                                 const SizedBox(height: 6),
                                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                                  Badge(low ? 'Stok ${p.stock}' : '${p.stock} ${p.unit}', color: low ? const Color(0xFFC62828) : const Color(0xFF2E7D32)),
+                                  BadgePill(low ? 'Stok ${p.stock}' : '${p.stock} ${p.unit}', color: low ? const Color(0xFFC62828) : const Color(0xFF2E7D32)),
                                   if (_cart[p.id] != null)
                                     Container(
                                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
@@ -426,6 +428,7 @@ class _CartSheetState extends State<_CartSheet> {
                 TextButton(
                   onPressed: () async {
                     final p = await R.i.promoByCode(_promoCtrl.text.trim().toUpperCase());
+                    if (!context.mounted) return;
                     if (p == null) {
                       toast(context, 'Kode promo tidak valid');
                       return;

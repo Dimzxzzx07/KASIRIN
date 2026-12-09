@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants.dart';
 import '../../widgets/common.dart';
@@ -51,7 +51,7 @@ class LevelMenuScreen extends StatelessWidget {
                   return ListTile(
                     leading: CircleAvatar(
                       radius: 18,
-                      backgroundColor: Theme.of(context).colorScheme.primary.withOpacity(.1),
+                      backgroundColor: Theme.of(context).colorScheme.primary.withValues(alpha: .1),
                       child: Icon(_icon(item['icon']), size: 19, color: Theme.of(context).colorScheme.primary),
                     ),
                     title: Text(item['label'], style: const TextStyle(fontWeight: FontWeight.w600)),

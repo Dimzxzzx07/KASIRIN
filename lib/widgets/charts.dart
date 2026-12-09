@@ -1,7 +1,6 @@
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../core/utils.dart';
 import '../data/models.dart';
 
 /// Renders any of the 10 chart types produced by Gemini function calling.
@@ -46,7 +45,7 @@ class ChartRenderer extends StatelessWidget {
         body = _scatter(dark, axisColor);
         break;
       case 'radar':
-        body = _radar(dark);
+        body = _radar(dark, axisColor);
         break;
       case 'combo':
         body = _combo(dark, axisColor);
@@ -69,15 +68,13 @@ class ChartRenderer extends StatelessWidget {
         if (spec.type == 'combo' && spec.values2.isNotEmpty) const SizedBox(height: 6),
         if (spec.type == 'combo' && spec.values2.isNotEmpty)
           Row(children: [
-            _legend(AppTheme_yellow_deep(), spec.series1),
+            _legend(const Color(0xFFF9A825), spec.series1),
             const SizedBox(width: 14),
             _legend(const Color(0xFF1565C0), spec.series2 ?? 'Seri 2'),
           ]),
       ]),
     );
   }
-
-  Color get AppTheme_yellow_deep => const Color(0xFFF9A825);
 
   Widget _legend(Color c, String label) => Row(mainAxisSize: MainAxisSize.min, children: [
         Container(width: 10, height: 10, decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(3))),
@@ -100,7 +97,7 @@ class ChartRenderer extends StatelessWidget {
   Widget _bar(bool dark, Color axis, {bool stacked = false}) {
     return BarChart(BarChartData(
       maxY: stacked ? _maxVal : _maxVal,
-      gridData: FlGridData(show: true, drawVerticalLine: false, getDrawingHorizontalLine: (v) => FlLine(color: axis.withOpacity(.15), strokeWidth: 1)),
+      gridData: FlGridData(show: true, drawVerticalLine: false, getDrawingHorizontalLine: (v) => FlLine(color: axis.withValues(alpha: .15), strokeWidth: 1)),
       borderData: FlBorderData(show: false),
       titlesData: FlTitlesData(
         leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
@@ -114,7 +111,7 @@ class ChartRenderer extends StatelessWidget {
           ),
         ),
       ),
-      barTouchData: const BarTouchData(enabled: false),
+      barTouchData: BarTouchData(enabled: false),
       barGroups: List.generate(spec.values.length, (i) {
         final v = spec.values[i];
         final v2 = i < spec.values2.length ? spec.values2[i] : 0.0;
@@ -138,10 +135,10 @@ class ChartRenderer extends StatelessWidget {
     return LineChart(LineChartData(
       minY: 0,
       maxY: _maxVal,
-      gridData: FlGridData(show: true, getDrawingHorizontalLine: (v) => FlLine(color: axis.withOpacity(.15), strokeWidth: 1)),
+      gridData: FlGridData(show: true, getDrawingHorizontalLine: (v) => FlLine(color: axis.withValues(alpha: .15), strokeWidth: 1)),
       borderData: FlBorderData(show: false),
       titlesData: FlTitlesData(
-        leftTitles: AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 44, getTitlesWidget: (v, m) => Text(compactNum(v), style: TextStyle(fontSize: 9, color: axis)))),
+        leftTitles: AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 44, getTitlesWidget: (v, m) => Text(_compactNum(v), style: TextStyle(fontSize: 9, color: axis)))),
         topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
         rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
         bottomTitles: AxisTitles(
@@ -159,7 +156,7 @@ class ChartRenderer extends StatelessWidget {
           dotData: const FlDotData(show: true, getDotPainter: _dotPainter),
           belowBarData: BarAreaData(
             show: area,
-            color: const Color(0xFFF9A825).withOpacity(.25),
+            color: const Color(0xFFF9A825).withValues(alpha: .25),
           ),
         ),
         if (spec.values2.isNotEmpty)
@@ -174,8 +171,15 @@ class ChartRenderer extends StatelessWidget {
     ));
   }
 
-  static FlDotPainter _dotPainter(double x, double y, LineChartBarData bar, int index) =>
+  static FlDotPainter _dotPainter(FlSpot spot, double xPercentage, LineChartBarData bar, int index) =>
       FlDotCirclePainter(radius: 3, color: bar.color ?? const Color(0xFFF9A825));
+
+  static String _compactNum(num v) {
+    if (v >= 1000000000) return '${(v / 1000000000).toStringAsFixed(1)}M';
+    if (v >= 1000000) return '${(v / 1000000).toStringAsFixed(1)}jt';
+    if (v >= 1000) return '${(v / 1000).toStringAsFixed(0)}rb';
+    return v.toStringAsFixed(0);
+  }
 
   // ---- PIE / DONUT ----
   Widget _pie({required bool donut}) {
@@ -231,7 +235,7 @@ class ChartRenderer extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Expanded(child: Text(spec.labels[i], style: const TextStyle(fontSize: 11.5), overflow: TextOverflow.ellipsis)),
-              Text(compactNum(v), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
+              Text(_compactNum(v), style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700)),
             ]),
             const SizedBox(height: 3),
             TweenAnimationBuilder<double>(
@@ -255,45 +259,46 @@ class ChartRenderer extends StatelessWidget {
     return ScatterChart(ScatterChartData(
       minY: 0,
       maxY: _maxVal,
-      gridData: FlGridData(show: true, getDrawingHorizontalLine: (v) => FlLine(color: axis.withOpacity(.15), strokeWidth: 1)),
-      borderData: FlBorderData(show: true, border: Border.all(color: axis.withOpacity(.3))),
+      gridData: FlGridData(show: true, getDrawingHorizontalLine: (v) => FlLine(color: axis.withValues(alpha: .15), strokeWidth: 1)),
+      borderData: FlBorderData(show: true, border: Border.all(color: axis.withValues(alpha: .3))),
       titlesData: FlTitlesData(
-        leftTitles: AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 44, getTitlesWidget: (v, m) => Text(compactNum(v), style: TextStyle(fontSize: 9, color: axis)))),
+        leftTitles: AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 44, getTitlesWidget: (v, m) => Text(_compactNum(v), style: TextStyle(fontSize: 9, color: axis)))),
         rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
         topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
         bottomTitles: AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 26, getTitlesWidget: (v, m) => _axisLabel(spec.labels, v, axis))),
       ),
-      scatterTouchData: const ScatterTouchData(enabled: false),
+      scatterTouchData: ScatterTouchData(enabled: false),
       scatterSpots: List.generate(n, (i) {
-        final x = n > 1 ? i * 10 / (n - 1) : 5;
-        return ScatterSpot(x, spec.values[i], color: palette[i % palette.length], radius: 7);
+        final x = n > 1 ? i * 10 / (n - 1) : 5.0;
+        return ScatterSpot(x, spec.values[i],
+            dotPainter: FlDotCirclePainter(radius: 7, color: palette[i % palette.length]));
       }),
     ));
   }
 
   // ---- RADAR ----
-  Widget _radar(bool dark) {
+  Widget _radar(bool dark, Color axis) {
     return RadarChart(RadarChartData(
       dataSets: [
         RadarDataSet(
           dataEntries: List.generate(spec.values.length, (i) => RadarEntry(value: spec.values[i])),
           borderColor: const Color(0xFFF9A825),
-          fillColor: const Color(0xFFF9A825).withOpacity(.28),
+          fillColor: const Color(0xFFF9A825).withValues(alpha: .28),
           borderWidth: 2,
         ),
         if (spec.values2.isNotEmpty)
           RadarDataSet(
             dataEntries: List.generate(spec.values2.length, (i) => RadarEntry(value: spec.values2[i])),
             borderColor: const Color(0xFF1565C0),
-            fillColor: const Color(0xFF1565C0).withOpacity(.20),
+            fillColor: const Color(0xFF1565C0).withValues(alpha: .20),
             borderWidth: 2,
           ),
       ],
-      radarBorderData: BorderSide(color: axis.withOpacity(.4)),
-      gridBorderData: BorderSide(color: axis.withOpacity(.2)),
+      radarBorderData: BorderSide(color: axis.withValues(alpha: .4)),
+      gridBorderData: BorderSide(color: axis.withValues(alpha: .2)),
       tickCount: 4,
       titleTextStyle: TextStyle(fontSize: 10, color: dark ? const Color(0xFFF5EFE6) : const Color(0xFF4E342E)),
-      getTitle: (index) => spec.labels[index],
+      getTitle: (index, angle) => RadarChartTitle(text: spec.labels[index]),
     ));
   }
 
@@ -302,7 +307,7 @@ class ChartRenderer extends StatelessWidget {
     return Stack(children: [
       BarChart(BarChartData(
         maxY: _maxVal,
-        gridData: FlGridData(show: true, getDrawingHorizontalLine: (v) => FlLine(color: axis.withOpacity(.15), strokeWidth: 1)),
+        gridData: FlGridData(show: true, getDrawingHorizontalLine: (v) => FlLine(color: axis.withValues(alpha: .15), strokeWidth: 1)),
         borderData: FlBorderData(show: false),
         titlesData: FlTitlesData(
           leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
@@ -310,10 +315,10 @@ class ChartRenderer extends StatelessWidget {
           rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
           bottomTitles: AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 30, getTitlesWidget: (v, m) => _axisLabel(spec.labels, v, axis))),
         ),
-        barTouchData: const BarTouchData(enabled: false),
+        barTouchData: BarTouchData(enabled: false),
         barGroups: List.generate(spec.values.length, (i) {
           return BarChartGroupData(x: i, barRods: [
-            BarChartRodData(toY: spec.values[i], width: 20, color: const Color(0xFFF9A825).withOpacity(.85), borderRadius: BorderRadius.circular(4)),
+            BarChartRodData(toY: spec.values[i], width: 20, color: const Color(0xFFF9A825).withValues(alpha: .85), borderRadius: BorderRadius.circular(4)),
           ]);
         }),
       )),

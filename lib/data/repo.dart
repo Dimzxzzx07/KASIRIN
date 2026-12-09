@@ -322,34 +322,34 @@ class R {
   Future<List<Map<String, dynamic>>> dailySales(int days) async {
     final rows = await DBHelper.db.rawQuery(
         "SELECT date(created_at) d, SUM(total) t, SUM(CASE WHEN payment_type='tunai' THEN total ELSE 0 END) cash, SUM(CASE WHEN payment_type='qris' THEN total ELSE 0 END) qris FROM transactions WHERE status='ok' AND date(created_at) >= date('now', ?) GROUP BY d ORDER BY d",
-        ['-${days} days']);
+        ['-$days days']);
     return rows;
   }
 
   Future<List<Map<String, dynamic>>> profitTrend(int days) async {
     final rows = await DBHelper.db.rawQuery(
         "SELECT date(t.created_at) d, SUM((i.price-i.cost)*i.qty) p FROM transaction_items i JOIN transactions t ON t.id=i.transaction_id WHERE t.status='ok' AND date(t.created_at) >= date('now', ?) GROUP BY d ORDER BY d",
-        ['-${days} days']);
+        ['-$days days']);
     return rows;
   }
 
   Future<List<Map<String, dynamic>>> topProducts(int days, {int limit = 10}) async {
     return await DBHelper.db.rawQuery(
         "SELECT i.name, SUM(i.qty) qty, SUM(i.subtotal) sales FROM transaction_items i JOIN transactions t ON t.id=i.transaction_id WHERE t.status='ok' AND date(t.created_at) >= date('now', ?) GROUP BY i.name ORDER BY sales DESC LIMIT $limit",
-        ['-${days} days']);
+        ['-$days days']);
   }
 
   Future<Map<String, double>> categorySales(int days) async {
     final rows = await DBHelper.db.rawQuery(
         "SELECT COALESCE(c.name,'Lainnya') cat, SUM(i.subtotal) s FROM transaction_items i JOIN transactions t ON t.id=i.transaction_id LEFT JOIN products p ON p.id=i.product_id LEFT JOIN categories c ON c.id=p.category_id WHERE t.status='ok' AND date(t.created_at) >= date('now', ?) GROUP BY cat",
-        ['-${days} days']);
+        ['-$days days']);
     return {for (final r in rows) (r['cat'] as String? ?? '?'): (r['s'] as num?)?.toDouble() ?? 0};
   }
 
   Future<Map<String, double>> paymentMix(int days) async {
     final rows = await DBHelper.db.rawQuery(
         "SELECT payment_type pt, SUM(total) s FROM transactions WHERE status='ok' AND date(created_at) >= date('now', ?) GROUP BY pt",
-        ['-${days} days']);
+        ['-$days days']);
     return {for (final r in rows) (r['pt'] as String? ?? '?'): (r['s'] as num?)?.toDouble() ?? 0};
   }
 

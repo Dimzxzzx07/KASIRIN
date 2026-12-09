@@ -6,6 +6,7 @@ import '../core/constants.dart';
 import '../core/utils.dart';
 import '../data/models.dart';
 import '../data/repo.dart';
+import '../data/repo_ext.dart';
 
 /// Gemini AI service with REAL function calling against local SQLite data.
 ///

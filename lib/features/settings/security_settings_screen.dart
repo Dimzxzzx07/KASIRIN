@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+// RadioListTile groupValue/onChanged are intentionally used (per-item disable logic is
+// required by the security UX); the RadioGroup replacement cannot disable single options.
+// ignore_for_file: deprecated_member_use
+import 'package:material_ui/material_ui.dart';
 
-import '../../core/app_state.dart';
 import '../../core/constants.dart';
-import '../../data/repo.dart';
 import '../../services/auth_service.dart';
 import '../../widgets/common.dart';
 
@@ -269,7 +270,7 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
                   ? 'Aplikasi minta PIN/pola/biometrik saat dibuka'
                   : 'Masuk LANGSUNG tanpa password (default setelah install)'),
               value: _enabled,
-              activeColor: const Color(0xFFF9A825),
+              activeThumbColor: const Color(0xFFF9A825),
               onChanged: _toggleEnabled,
             ),
           ),
@@ -322,7 +323,7 @@ class _SecuritySettingsScreenState extends State<SecuritySettingsScreen> {
                 title: const Text('Aktifkan biometrik'),
                 subtitle: const Text('Fallback ke PIN/pola jika gagal'),
                 value: _bioEnabled,
-                activeColor: const Color(0xFFF9A825),
+                activeThumbColor: const Color(0xFFF9A825),
                 onChanged: _bioAvailable ? _toggleBiometric : null,
               ),
             ]),

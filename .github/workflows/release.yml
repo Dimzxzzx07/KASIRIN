@@ -17,18 +17,18 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.24.5
+          flutter-version: 3.50.2
           cache: true
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: softprops/action-gh-release@v2
         with:
           files: build/app/outputs/flutter-apk/app-release.apk
-          tag_name: ${{ github.event.release.tag_name || 'v1.0.0' }}
+          tag_name: ${{ github.event.release.tag_name || 'v1.1.0' }}
 
   windows:
     name: Windows (x64)
@@ -38,7 +38,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.24.5
+          flutter-version: 3.50.2
           cache: true
       - run: flutter create --platforms=windows .
       - run: flutter pub get
@@ -47,7 +47,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: KASIRIN-windows-x64.zip
-          tag_name: ${{ github.event.release.tag_name || 'v1.0.0' }}
+          tag_name: ${{ github.event.release.tag_name || 'v1.1.0' }}
 
   linux:
     name: Linux (x64)
@@ -58,7 +58,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.24.5
+          flutter-version: 3.50.2
           cache: true
       - run: flutter create --platforms=linux .
       - run: flutter pub get
@@ -69,7 +69,7 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           files: build/KASIRIN-linux-x64.tar.gz
-          tag_name: ${{ github.event.release.tag_name || 'v1.0.0' }}
+          tag_name: ${{ github.event.release.tag_name || 'v1.1.0' }}
 
   macos_ios:
     name: macOS app + iOS (unsigned IPA)
@@ -79,7 +79,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: 3.24.5
+          flutter-version: 3.50.2
           cache: true
       - run: flutter create --platforms=ios,macos .
       - run: bash scripts/patch_ios.sh
@@ -102,4 +102,4 @@ jobs:
           files: |
             build/macos/Build/Products/Release/KASIRIN-macos.zip
             KASIRIN-ios-unsigned.ipa
-          tag_name: ${{ github.event.release.tag_name || 'v1.0.0' }}
+          tag_name: ${{ github.event.release.tag_name || 'v1.1.0' }}

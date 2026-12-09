@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_state.dart';
@@ -40,9 +40,10 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
   }
 
   Future<void> _detail(Txn t) async {
+    final app = context.read<AppState>();
     final items = await R.i.txnItems(t.id!);
-    final isOwner = context.read<AppState>().isOwner;
-    final user = context.read<AppState>().role;
+    final isOwner = app.isOwner;
+    final user = app.role;
     if (!mounted) return;
     await showModalBottomSheet(
       context: context,
@@ -137,7 +138,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.all(10),
           children: [
-            ['', 'tunai', 'qris', 'kasbon', 'campuran'].map((f) {
+            ...['', 'tunai', 'qris', 'kasbon', 'campuran'].map((f) {
               return Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 child: ChoiceChip(
@@ -149,7 +150,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                   },
                 ),
               );
-            }).toList(),
+            }),
           ],
         ),
       ),

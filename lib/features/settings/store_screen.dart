@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import '../../core/utils.dart';
 import '../../data/models.dart';
 import '../../data/repo.dart';
 import '../../widgets/common.dart';
@@ -76,7 +75,7 @@ class _StoreScreenState extends State<StoreScreen> {
                 title: Text(s.name, style: const TextStyle(fontWeight: FontWeight.w700)),
                 subtitle: Text('${s.address.isEmpty ? '-' : s.address} ${s.phone.isNotEmpty ? '- ${s.phone}' : ''}'),
                 trailing: isActive
-                    ? const Badge('AKTIF', color: Color(0xFF2E7D32))
+                    ? const BadgePill('AKTIF', color: Color(0xFF2E7D32))
                     : TextButton(
                         onPressed: () async {
                           await R.i.activateStore(s.id!);

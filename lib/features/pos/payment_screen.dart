@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
@@ -66,10 +66,12 @@ class _PaymentScreenState extends State<PaymentScreen> {
     _taxPct = await R.i.getInt(SK.taxPercent, 0);
     _tax = _totalBeforeTax * _taxPct / 100;
     final fee = await QrisService.adminFee();
-    if (mounted) setState(() {
+    if (mounted) {
+      setState(() {
       _adminFee = fee;
       _tax = _totalBeforeTax * _taxPct / 100;
     });
+    }
   }
 
   Future<void> _startQris() async {
@@ -106,6 +108,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
   Future<void> _complete() async {
     if (_completing) return;
+    final user = context.read<AppState>().role;
     double paidAmount;
     switch (_method) {
       case PaymentType.cash:
@@ -128,8 +131,10 @@ class _PaymentScreenState extends State<PaymentScreen> {
           return;
         }
         // Live mode: only gateway status (webhook/poll) confirms payment.
-        if ((await QrisService.config())['api_url']!.startsWith('http')) {
+        final cfg = await QrisService.config();
+        if (cfg['api_url']!.startsWith('http')) {
           if (!_qrisPaid) {
+            if (!mounted) return;
             toast(context, 'Menunggu konfirmasi pembayaran dari gateway...');
             return;
           }
@@ -176,7 +181,6 @@ class _PaymentScreenState extends State<PaymentScreen> {
       );
     }
 
-    final user = context.read<AppState>().role;
     final res = await R.i.createTransaction(
       user: user,
       cart: widget.cart,
@@ -209,6 +213,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
     final txnId = res['id'] as int;
     final txn = await R.i.txnById(txnId);
     final items = await R.i.txnItems(txnId);
+    if (!mounted) return;
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
@@ -312,7 +317,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
               ),
               const SizedBox(height: 8),
               Center(
-                child: Badge(
+                child: BadgePill(
                   _qrisIntent!['mode'] == 'demo' ? 'MODE DEMO - gateway belum dikonfigurasi' : (_qrisPaid ? 'LUNAS (terverifikasi gateway)' : 'MENUNGGU PEMBAYARAN...'),
                   color: _qrisIntent!['mode'] == 'demo' ? const Color(0xFFF9A825) : (_qrisPaid ? const Color(0xFF2E7D32) : const Color(0xFF1565C0)),
                 ),
@@ -346,7 +351,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
               Center(child: QrImageView(data: _qrisIntent!['qr_string'] as String? ?? '', size: 180, backgroundColor: Colors.white)),
               const SizedBox(height: 6),
               Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Badge(_qrisPaid ? 'QRIS LUNAS' : 'MENUNGGU...', color: _qrisPaid ? const Color(0xFF2E7D32) : const Color(0xFF1565C0)),
+                BadgePill(_qrisPaid ? 'QRIS LUNAS' : 'MENUNGGU...', color: _qrisPaid ? const Color(0xFF2E7D32) : const Color(0xFF1565C0)),
                 if (_qrisIntent!['mode'] == 'demo') TextButton(onPressed: () => setState(() => _qrisPaid = true), child: const Text('Simulasi Bayar')),
               ]),
             ],

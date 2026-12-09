@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants.dart';
 import '../../data/repo.dart';
@@ -17,7 +17,6 @@ class _PrinterSettingsScreenState extends State<PrinterSettingsScreen> {
   int _paper = 58;
   int _copies = 1;
   List<dynamic> _devices = [];
-  String _selectedMac = '';
   bool _loading = true;
 
   @override
@@ -92,7 +91,7 @@ class _PrinterSettingsScreenState extends State<PrinterSettingsScreen> {
                         trailing: TextButton(
                           onPressed: () async {
                             final res = await PrintService.testPrint(mac, paperMm: _paper);
-                            if (mounted) toast(context, res);
+                            if (context.mounted) toast(context, res);
                           },
                           child: const Text('Test'),
                         ),

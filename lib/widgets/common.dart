@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/constants.dart';
 import '../core/utils.dart';
@@ -46,7 +46,7 @@ class SectionTitle extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 14, 4, 8),
       child: Row(children: [
-        Container(width: 4, height: 16, decoration: BoxDecoration(color: AppTheme_yellow(), borderRadius: BorderRadius.circular(2))),
+        Container(width: 4, height: 16, decoration: BoxDecoration(color: appThemeYellow(), borderRadius: BorderRadius.circular(2))),
         const SizedBox(width: 8),
         Expanded(child: Text(text, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w800))),
         if (trailing != null) trailing!,
@@ -55,7 +55,7 @@ class SectionTitle extends StatelessWidget {
   }
 }
 
-Color AppTheme_yellow() => const Color(0xFFF9A825);
+Color appThemeYellow() => const Color(0xFFF9A825);
 
 class EmptyState extends StatelessWidget {
   final IconData icon;
@@ -116,16 +116,16 @@ class SponsorFooter extends StatelessWidget {
   }
 }
 
-class Badge extends StatelessWidget {
+class BadgePill extends StatelessWidget {
   final String text;
   final Color color;
-  const Badge(this.text, {super.key, this.color = const Color(0xFFF9A825)});
+  const BadgePill(this.text, {super.key, this.color = const Color(0xFFF9A825)});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(color: color.withOpacity(.15), borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(color: color.withValues(alpha: .15), borderRadius: BorderRadius.circular(20)),
       child: Text(text, style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: color)),
     );
   }

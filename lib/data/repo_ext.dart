@@ -133,7 +133,6 @@ extension RExt on R {
     final items = await poItems(poId);
     double receivedValue = 0;
     bool allFull = true;
-    final now = DateTime.now().toIso8601String();
     for (final it in items) {
       final recv = received[it.productId] ?? 0;
       if (recv > 0) {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/app_state.dart';
@@ -88,7 +88,7 @@ class _SettingsHubScreenState extends State<SettingsHubScreen> {
                 title: const Text('Suara peringatan stok'),
                 subtitle: const Text('Ketika stok tinggal sedikit/1: bunyi "tit" 5x cukup keras'),
                 value: (appState.setting(SK.alertSound) ?? '1') == '1',
-                activeColor: const Color(0xFFF9A825),
+                activeThumbColor: const Color(0xFFF9A825),
                 onChanged: (v) async {
                   await R.i.setBool(SK.alertSound, v);
                   final s = await R.i.allSettings();

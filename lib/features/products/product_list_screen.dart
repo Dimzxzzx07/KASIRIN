@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:printing/printing.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_state.dart';
 import '../../core/utils.dart';
@@ -8,6 +7,7 @@ import '../../data/repo.dart';
 import '../../services/print_service.dart';
 import '../../widgets/common.dart';
 import 'product_form_screen.dart';
+import 'package:provider/provider.dart';
 
 /// Product list: multi-condition search (name / barcode), owner sees cost
 /// & margin, entry point to add/edit, price history, barcode labels.
@@ -139,10 +139,11 @@ class _ProductListScreenState extends State<ProductListScreen> {
                           '${rp(p.sellPrice)} - $catName - ${p.barcode.isEmpty ? 'tanpa barcode' : p.barcode}'
                           '${isOwner ? '\nModal ${rp(p.costPrice)} - margin ${rp(p.margin)}' : ''}',
                           style: const TextStyle(fontSize: 11.5),
-                          isThreeLine: isOwner,
+                          maxLines: isOwner ? 3 : 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                         trailing: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
-                          Badge(p.isLow ? 'Stok ${p.stock}!' : 'Stok ${p.stock}', color: p.isLow ? const Color(0xFFC62828) : const Color(0xFF2E7D32)),
+                          BadgePill(p.isLow ? 'Stok ${p.stock}!' : 'Stok ${p.stock}', color: p.isLow ? const Color(0xFFC62828) : const Color(0xFF2E7D32)),
                           const SizedBox(height: 6),
                           Row(mainAxisSize: MainAxisSize.min, children: [
                             IconButton(icon: const Icon(Icons.history, size: 18), onPressed: () => _priceHistory(p), tooltip: 'Riwayat Harga'),

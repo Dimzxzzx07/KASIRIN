@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/utils.dart';
 import '../../data/models.dart';
 import '../../data/repo.dart';
 import '../../widgets/common.dart';
+import '../../data/repo_ext.dart';
 
 /// Consignment (Konsinyasi): supplier goods stored in our shop.
 /// Shows consignment stock per supplier and estimated payable
@@ -15,7 +16,7 @@ class ConsignmentScreen extends StatefulWidget {
 }
 
 class _ConsignmentScreenState extends State<ConsignmentScreen> {
-  Future<void> _reload() => setState(() {});
+  Future<void> _reload() async { setState(() {}); }
 
   @override
   Widget build(BuildContext context) {

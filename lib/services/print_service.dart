@@ -113,7 +113,8 @@ class PrintService {
               pw.Text(txn.invoiceNo, style: const pw.TextStyle(fontSize: 7)),
               pw.SizedBox(height: 8),
               pw.Text(App.sponsorLine,
-                  style: pw.TextStyle(fontSize: 7.5, italic: true, color: dark), textAlign: pw.TextAlign.center),
+                  style: pw.TextStyle(fontSize: 7.5, font: pw.Font.helveticaOblique(), color: dark),
+                  textAlign: pw.TextAlign.center),
             ],
           );
 
@@ -222,8 +223,8 @@ class PrintService {
     }
     bytes += gen.hr();
     bytes += gen.text(footer, styles: const PosStyles(align: PosAlign.center));
-    bytes += gen.barcode(Barcode.code128, txn.invoiceNo, width: 2, height: 60, feed: 1);
-    bytes += gen.text(App.sponsorLine, styles: const PosStyles(align: PosAlign.center, size: PosTextSize.size1));
+    bytes += gen.barcode(Barcode.code128(txn.invoiceNo.split('')), width: 2, height: 60);
+    bytes += gen.text(App.sponsorLine, styles: const PosStyles(align: PosAlign.center));
     bytes += gen.feed(2) + gen.cut();
     return bytes;
   }
@@ -231,7 +232,7 @@ class PrintService {
   static Future<List<dynamic>> pairedDevices() async {
     if (!Platform.isAndroid) return const [];
     try {
-      return await PrintBluetoothThermal.pairedDevices;
+      return await PrintBluetoothThermal.pairedBluetooths;
     } catch (_) {
       return const [];
     }
@@ -252,7 +253,7 @@ class PrintService {
         await PrintBluetoothThermal.writeBytes(Uint8List.fromList(bytes));
       }
       await PrintBluetoothThermal.disconnect;
-      return 'Tercetak $copiesx';
+      return 'Tercetak $copies x';
     } catch (e) {
       return 'Print error: $e';
     }
@@ -294,7 +295,7 @@ class PrintService {
           }),
         ),
         pw.SizedBox(height: 12),
-        pw.Text(App.sponsorLine, style: const pw.TextStyle(fontSize: 8, italic: true)),
+        pw.Text(App.sponsorLine, style: pw.TextStyle(fontSize: 8, font: pw.Font.helveticaOblique())),
       ],
     ));
     return doc.save();
@@ -382,7 +383,7 @@ class PrintService {
         ],
         pw.SizedBox(height: 20),
         pw.Divider(thickness: 0.6),
-        pw.Text(App.sponsorLine, style: pw.TextStyle(fontSize: 9, italic: true, color: dark)),
+        pw.Text(App.sponsorLine, style: pw.TextStyle(fontSize: 9, font: pw.Font.helveticaOblique(), color: dark)),
         if (fileNameNote.isNotEmpty) pw.Text(fileNameNote, style: const pw.TextStyle(fontSize: 8)),
       ],
     ));
@@ -422,41 +423,10 @@ class PrintService {
         pw.SizedBox(height: 10),
         pw.BarcodeWidget(barcode: bc.Barcode.code128(), data: promo.code, width: 180, height: 40, drawText: false),
         pw.SizedBox(height: 8),
-        pw.Text(App.sponsorLine, style: pw.TextStyle(fontSize: 7.5, italic: true), textAlign: pw.TextAlign.center),
+        pw.Text(App.sponsorLine,
+            style: pw.TextStyle(fontSize: 7.5, font: pw.Font.helveticaOblique()), textAlign: pw.TextAlign.center),
       ]),
     ));
     return doc.save();
   }
-}
-
-/// Deferred reference so this file compiles on all platforms while the
-/// bluetooth plugin only runs on Android.
-class print_bt {
-  static Future<List<dynamic>> get pairedDevices => _m().pairedDevices;
-  static Future<bool> connect({required String macPrinterAddress}) => _m().connect(macPrinterAddress: macPrinterAddress);
-  static Future<bool> writeBytes(Uint8List bytes) => _m().writeBytes(bytes);
-  static Future<void> get disconnect => _m().disconnect;
-  static dynamic _m() {
-    // ignore: avoid_dynamic_calls
-    return _PrintBtProxy();
-  }
-}
-
-class _PrintBtProxy {
-  dynamic get _real {
-    // Deferred load keeps non-Android builds happy.
-    try {
-      // ignore: implementation_imports
-      final lib = 'package:print_bluetooth_thermal/print_bluetooth_thermal.dart';
-      throw UnsupportedError('Use PrintService.bluetoothPrint on Android ($lib)');
-    } catch (_) {
-      rethrow;
-    }
-  }
-
-  Future<List<dynamic>> pairedDevices async => _real.pairedDevices;
-  Future<bool> connect({required String macPrinterAddress}) async =>
-      await _real.connect(macPrinterAddress: macPrinterAddress);
-  Future<bool> writeBytes(Uint8List bytes) async => await _real.writeBytes(bytes);
-  Future<void> get disconnect async => await _real.disconnect;
 }

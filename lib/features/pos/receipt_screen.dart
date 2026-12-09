@@ -1,8 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
-import 'package:printing/printing.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants.dart';
 import '../../core/utils.dart';
@@ -69,6 +68,7 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
       return;
     }
     final devices = await PrintService.pairedDevices();
+    if (!mounted) return;
     if (devices.isEmpty) {
       toast(context, 'Tidak ada printer bluetooth terpasang. Pasang di Pengaturan > Print Center.');
       return;
@@ -80,6 +80,7 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
       paperMm: _paper,
       footer: await R.i.getSetting(SK.receiptFooter) ?? 'Terima kasih!',
     );
+    if (!mounted) return;
     final picked = await showDialog<String>(
       context: context,
       builder: (ctx) => SimpleDialog(

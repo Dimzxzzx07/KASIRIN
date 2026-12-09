@@ -1,12 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/constants.dart';
-import '../core/utils.dart';
 import '../data/repo.dart';
-import '../services/auth_service.dart';
 import '../widgets/common.dart';
 import 'home/home_screen.dart';
 import 'settings/security_settings_screen.dart';
+import '../data/models.dart';
 
 /// First-run setup: store identity ONLY — no password is required.
 /// The lock (PIN/pattern/biometric) can be enabled later in

@@ -99,7 +99,7 @@ class QrisService {
     return signature == expected;
   }
 
-  static double adminFee() async {
+  static Future<double> adminFee() async {
     final cfg = await config();
     return double.tryParse(cfg['admin_fee'] ?? '0') ?? 0;
   }

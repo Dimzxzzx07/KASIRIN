@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/utils.dart';
 import '../../data/models.dart';
 import '../../data/repo.dart';
 import '../../widgets/common.dart';
+import '../../data/repo_ext.dart';
 
 /// Purchase Orders: draft -> dipesan -> sebagian -> selesai.
 /// Receiving goods automatically adds stock and creates supplier debt
@@ -15,10 +16,11 @@ class PoScreen extends StatefulWidget {
 }
 
 class _PoScreenState extends State<PoScreen> {
-  Future<void> _reload() => setState(() {});
+  Future<void> _reload() async { setState(() {}); }
 
   Future<void> _createPo() async {
     final suppliers = await R.i.suppliers();
+    if (!mounted) return;
     if (suppliers.isEmpty) {
       toast(context, 'Tambah supplier dulu di menu Supplier');
       return;
@@ -26,6 +28,7 @@ class _PoScreenState extends State<PoScreen> {
     Supplier? sup = suppliers.first;
     final items = <_PoDraft>[];
     final products = await R.i.products();
+    if (!mounted) return;
     await showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -83,6 +86,7 @@ class _PoScreenState extends State<PoScreen> {
                           items: items.map((e) => PoItem(productId: e.pid, name: e.name, qty: e.qty, cost: e.cost)).toList(),
                         );
                         if (ctx.mounted) Navigator.pop(ctx);
+                        if (!mounted) return;
                         toast(context, 'PO #$id dibuat (draft)');
                         _reload();
                       },
@@ -98,6 +102,7 @@ class _PoScreenState extends State<PoScreen> {
   Future<void> _receive(PurchaseOrder po) async {
     final items = await R.i.poItems(po.id!);
     final received = <int, int>{};
+    if (!mounted) return;
     await showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -112,9 +117,10 @@ class _PoScreenState extends State<PoScreen> {
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.symmetric(horizontal: 14),
-                children: items.map((it) {
+                children: items.where((it) => it.productId != null).map((it) {
+                  final pid = it.productId!;
                   final pending = it.qty - it.qtyReceived;
-                  received[it.productId] ??= 0;
+                  received[pid] ??= 0;
                   return ListTile(
                     dense: true,
                     title: Text(it.name),
@@ -125,7 +131,7 @@ class _PoScreenState extends State<PoScreen> {
                         textAlign: TextAlign.center,
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(hintText: '0', isDense: true),
-                        onChanged: (v) => setD(() => received[it.productId] = int.tryParse(v) ?? 0),
+                        onChanged: (v) => setD(() => received[pid] = int.tryParse(v) ?? 0),
                       ),
                     ),
                   );
@@ -138,6 +144,7 @@ class _PoScreenState extends State<PoScreen> {
                 onPressed: () async {
                   final msg = await R.i.receivePO(poId: po.id!, received: received, user: 'owner');
                   if (ctx.mounted) Navigator.pop(ctx);
+                  if (!mounted) return;
                   toast(context, msg);
                   _reload();
                 },
@@ -152,7 +159,7 @@ class _PoScreenState extends State<PoScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final statusColor = (String s) => switch (s) {
+    Color statusColor(String s) => switch (s) {
           'draft' => const Color(0xFF757575),
           'dipesan' => const Color(0xFF1565C0),
           'sebagian' => const Color(0xFFF9A825),
@@ -181,7 +188,7 @@ class _PoScreenState extends State<PoScreen> {
                 child: ListTile(
                   title: Text(po.poNo, style: const TextStyle(fontWeight: FontWeight.w800)),
                   subtitle: Text('${fmtDate(DateTime.parse(po.createdAt))} - total ${rp(po.total)}'),
-                  trailing: Badge(po.status.toUpperCase(), color: statusColor(po.status)),
+                  trailing: BadgePill(po.status.toUpperCase(), color: statusColor(po.status)),
                   onTap: () => _receive(po),
                 ),
               );

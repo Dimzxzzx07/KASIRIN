@@ -4,7 +4,7 @@ publish_to: "none"
 version: 1.1.0+2
 
 environment:
-  sdk: ">=3.4.0 <4.0.0"
+  sdk: ">=3.13.0 <4.0.0"
 
 dependencies:
   flutter:
@@ -46,6 +46,7 @@ dependencies:
   flutter_local_notifications: ^17.2.3
   audioplayers: ^6.1.0
 
+  material_ui: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

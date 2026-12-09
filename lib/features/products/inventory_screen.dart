@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../core/utils.dart';
-import '../../data/models.dart';
 import '../../data/repo.dart';
 import '../../widgets/common.dart';
 import 'consignment_screen.dart';
@@ -25,7 +24,7 @@ class InventoryScreen extends StatelessWidget {
             if (!context.mounted) return;
             _listSheet(context, 'Stok Menipis', lows.map((p) => ListTile(
               title: Text(p.name),
-              trailing: Badge('Sisa ${p.stock} ${p.unit}', color: p.isCritical ? const Color(0xFFC62828) : const Color(0xFFF9A825)),
+              trailing: BadgePill('Sisa ${p.stock} ${p.unit}', color: p.isCritical ? const Color(0xFFC62828) : const Color(0xFFF9A825)),
             )).toList());
           }),
           _tile(context, Icons.event_busy_outlined, 'Kadaluarsa', 'Produk mendekati / lewat masa berlaku', () async {
@@ -37,7 +36,7 @@ class InventoryScreen extends StatelessWidget {
               return ListTile(
                 title: Text(p.name),
                 subtitle: Text('${fmtDate(d)} - ${days < 0 ? 'KADALUARSA' : '$days hari lagi'}'),
-                trailing: Badge('${p.stock} ${p.unit}', color: days < 0 ? const Color(0xFFC62828) : const Color(0xFFF9A825)),
+                trailing: BadgePill('${p.stock} ${p.unit}', color: days < 0 ? const Color(0xFFC62828) : const Color(0xFFF9A825)),
               );
             }).toList());
           }),
@@ -64,7 +63,7 @@ class InventoryScreen extends StatelessWidget {
       child: ListTile(
         onTap: onTap,
         leading: CircleAvatar(
-          backgroundColor: Theme.of(ctx).colorScheme.primary.withOpacity(.1),
+          backgroundColor: Theme.of(ctx).colorScheme.primary.withValues(alpha: .1),
           child: Icon(icon, color: Theme.of(ctx).colorScheme.primary),
         ),
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
